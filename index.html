@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Après l'escape game – Mon orientation</title>
+<meta name="claude:search" content="Cahier de séances interactif pour une classe de bac pro commerce, à faire après un escape game d'orientation façon Minecraft. L'élève choisit une séance (se connaître, études après le bac pro, alternance, plan A et plan B, projet de vitrine), répond aux questions avec des quiz auto-corrigés puis rend un fichier HTML de ses réponses. Style blocs pixelisés, police Comic Sans.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ea,#17140f);--card:light-dark(#fff,#221e17);--ink:light-dark(#22201b,#efe9dc);--mut:light-dark(#655d50,#b5ab99);--line:light-dark(#d9d1bf,#3b3428);--grass:#4f8a2b;--dirt:#6e4a2a;--emer:light-dark(#11804a,#38c47c);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Comic Sans MS","Comic Sans","Chalkboard SE","Comic Neue",cursive;overflow-x:clip}
+input,select,textarea,button{font:inherit;color:inherit}
+a{color:var(--emer)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--grass);color:#fff;border-bottom:14px solid var(--dirt)}
+.top .in{max-width:1000px;margin:auto;padding:28px 18px 22px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.top h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0}
+.top p{margin:8px 0 0;max-width:38em}
+.blocks{display:grid;grid-template-columns:repeat(5,44px);gap:6px}
+.blocks i{display:block;width:44px;height:44px;border:3px solid rgba(0,0,0,.35);box-shadow:inset 4px 4px 0 rgba(255,255,255,.25),inset -4px -4px 0 rgba(0,0,0,.25)}
+.blocks span{font-size:12px;text-align:center;color:#fff}
+@media(max-width:640px){.top .in{grid-template-columns:1fr}}
+</style>
+<header class="top"><div class="in">
+  <div>
+    <h1>Après l'escape game : je construis mon orientation</h1>
+    <p>Tu as traversé les 5 mondes d'Orientation Craft. Maintenant, on creuse. Choisis la séance demandée par ton professeur, réponds, puis clique sur <b>Rendre ma séance</b>.</p>
+  </div>
+  <div class="blocks" aria-hidden="true">
+    <i style="background:#5fa035"></i><i style="background:#2a4fb0"></i><i style="background:#18a558"></i><i style="background:#2a1d3d"></i><i style="background:#e9e4dc"></i>
+    <span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span>
+  </div>
+</div></header>
+
+<style>
+main{max-width:1000px;margin:auto;padding:22px 18px 60px}
+.who{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;background:var(--card);border:2px solid var(--line);padding:16px;border-radius:6px}
+.who label{display:block;font-size:14px;color:var(--mut)}
+.who input{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:4px;background:var(--bg);font-size:17px}
+@media(max-width:560px){.who{grid-template-columns:1fr}}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0}
+.tabs button{text-align:left;padding:12px 14px;border:3px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer;min-height:44px}
+.tabs button b{display:block;font-size:16px}
+.tabs button small{color:var(--mut);font-size:13px}
+.tabs button[aria-pressed=true]{border-color:var(--emer);box-shadow:inset 0 -5px 0 var(--emer)}
+</style>
+<main>
+  <section class="who" aria-label="Qui es-tu ?">
+    <div><label for="noms">Prénom et nom (pour le projet vitrine : tous les membres du groupe)</label><input id="noms" autocomplete="name" placeholder="Ex. : Prénom NOM"></div>
+    <div><label for="classe">Classe (écris-la exactement)</label><input id="classe" value="1MCVA2"></div>
+  </section>
+  <nav class="tabs" id="tabs" aria-label="Choisir la séance"></nav>
+
+<style>
+.seance{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:20px}
+.seance h2{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.1}
+.seance .intro{color:var(--mut);margin:6px 0 0}
+.step{border-top:3px dashed var(--line);margin-top:22px;padding-top:16px}
+.step h3{margin:0 0 4px;font-size:20px;color:var(--emer)}
+.step .aide{margin:0 0 10px;color:var(--mut);font-size:15px}
+.f{margin:14px 0}
+.f>label,.f>.lbl{display:block;font-weight:bold;margin-bottom:5px}
+.f input[type=text],.f input[type=date],.f select,.f textarea{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:4px;background:var(--bg);font-size:16px;min-height:44px}
+.f textarea{min-height:96px;resize:vertical}
+.f .cnt{font-size:13px;color:var(--mut);margin-top:3px}
+.f .cnt.ok{color:var(--emer)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.row .fb{grid-column:1/-1;font-size:14px}
+.good{color:var(--emer)}.bad{color:var(--red)}
+.chk{margin-top:10px;padding:10px 16px;min-height:44px;border:2px solid var(--emer);background:transparent;border-radius:4px;cursor:pointer;color:var(--emer);font-weight:bold}
+.desc{margin:0 0 8px;padding-left:1.4em}
+.desc li{margin:3px 0}
+.box{background:var(--bg);border:2px solid var(--line);border-radius:6px;padding:12px 14px;margin:12px 0}
+.box h4{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:14px}
+.bts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}.bts div{background:var(--bg);border:2px solid var(--line);border-left:6px solid #18a558;border-radius:6px;padding:10px 12px}.bts b{display:block}.bts span{font-size:15px;color:var(--mut)}
+.gr{border:2px solid var(--line);border-radius:6px;padding:4px 14px 8px;margin:12px 0}.gr legend{font-weight:bold;padding:0 6px}
+.img-prev{max-width:100%;max-height:320px;display:block;margin-top:8px;border:2px solid var(--line)}
+.rendre{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rendre button{padding:12px 20px;min-height:48px;border:0;border-radius:4px;background:var(--grass);color:#fff;font-weight:bold;font-size:17px;cursor:pointer;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
+.rendre button.sec{background:var(--dirt)}
+.rendre .msg{flex-basis:100%;font-size:15px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+</style>
+  <section class="seance" id="seance" aria-live="polite"></section>
+  <p style="color:var(--mut);font-size:14px;margin-top:18px">Tes réponses sont gardées sur cet ordinateur tant que tu utilises le même navigateur. Pense quand même à rendre ta séance à la fin.</p>
+</main>
+
+<script>
+{
+const MOTIV=["Poursuite d'études (BTS…)","Alternance / apprentissage","Vie active (trouver un emploi)","Je ne sais pas encore"];
+const PLAN=["Poursuite d'études en lycée (BTS…)","Alternance / apprentissage","Entrer dans la vie active","Formation courte d'1 an (CS, FCIL)","Autre (service civique, armée, création…)"];
+const S=[
+{id:"s1",court:"Je me connais",monde:"Monde 1 · Le Spawn",duree:"55 min",fichier:"S1_Je-me-connais",
+ intro:"Le Monde 1 est celui où la classe s'est le plus trompée. On reprend : tes envies, ton profil, tes qualités prouvées en stage.",
+ steps:[
+ {t:"Étape 1 – Ma Boussole (10 min)",f:[
+  {k:"souhait",type:"select",label:"Au début du jeu, après le bac pro, tu te voyais plutôt…",opts:MOTIV},
+  {k:"boussole",type:"select",label:"Quelle piste la Boussole t'a-t-elle donnée ?",opts:["Poursuite d'études","Alternance","Vie active","Je ne m'en souviens plus"]},
+  {k:"accord",type:"long",min:15,label:"Es-tu d'accord avec ta Boussole ? Explique pourquoi."}]},
+ {t:"Étape 2 – Les 6 profils RIASEC (15 min)",aide:"Associe chaque profil à sa description, puis vérifie.",f:[
+  {k:"riasec",type:"match",label:"Profils",items:[["R – Réaliste","Aime le concret : manipuler, construire, utiliser des outils."],["I – Investigateur","Aime chercher, analyser, comprendre comment ça marche."],["A – Artistique","Aime créer, imaginer, décorer, s'exprimer."],["S – Social","Aime aider, conseiller, s'occuper des autres."],["E – Entreprenant","Aime convaincre, vendre, diriger, prendre des initiatives."],["C – Conventionnel","Aime l'organisation, les règles, les chiffres, le rangement."]],order:[4,2,5,0,3,1]},
+  {k:"p1",type:"select",label:"Mon profil principal",opts:["R – Réaliste","I – Investigateur","A – Artistique","S – Social","E – Entreprenant","C – Conventionnel"]},
+  {k:"p2",type:"select",label:"Mon deuxième profil",opts:["R – Réaliste","I – Investigateur","A – Artistique","S – Social","E – Entreprenant","C – Conventionnel"]},
+  {k:"exemple",type:"long",min:15,label:"Raconte une situation (stage, loisirs, maison) qui montre ton profil principal."}]},
+ {t:"Étape 3 – 3 qualités prouvées en stage (25 min)",aide:"Une qualité ne compte que si tu peux la prouver. Pour chacune : où, ce que tu as fait, le résultat.",chips:["ponctuel·le","souriant·e","autonome","organisé·e","patient·e","à l'écoute","rigoureux·se","dynamique","sens du contact","esprit d'équipe","persuasif·ve","créatif·ve"],f:[
+  {k:"q1",type:"text",label:"Qualité 1"},{k:"q1p",type:"long",min:20,label:"La preuve (où, ce que j'ai fait, le résultat)"},
+  {k:"q2",type:"text",label:"Qualité 2"},{k:"q2p",type:"long",min:20,label:"La preuve (où, ce que j'ai fait, le résultat)"},
+  {k:"q3",type:"text",label:"Qualité 3"},{k:"q3p",type:"long",min:20,label:"La preuve (où, ce que j'ai fait, le résultat)"}]},
+ {t:"Étape 4 – Bilan (5 min)",f:[{k:"bilan",type:"long",min:10,label:"Ce que j'ai appris sur moi aujourd'hui"}]}]},
+
+{id:"s2",court:"Les BTS du commerce",monde:"Monde 3 · Le Village",duree:"2 séances de 55 min",fichier:"S2_Recherche-BTS",
+ intro:"Pour celles et ceux qui pensent poursuivre leurs études. Le Monde 3 a été le plus long pour la classe : on prend le temps de découvrir les BTS, d'en comparer trois et d'étudier ton préféré. Tu as encore un an avant Parcoursup.",
+ steps:[
+ {t:"Étape 1 – Vrai ou faux ? (10 min)",f:[
+  {k:"vf",type:"quiz",items:[
+   ["Après un bac pro MCV, on peut préparer un BTS.",true,"C'est même la poursuite d'études la plus fréquente."],
+   ["Un BTS se prépare en 2 ans.",true,"Le BTS est un diplôme bac + 2."],
+   ["Un BTS ne peut se préparer qu'au lycée.",false,"Il se prépare aussi en apprentissage, en alternant CFA et entreprise."],
+   ["En apprentissage, on est salarié et payé.",true,"L'apprenti signe un contrat de travail et reçoit un salaire."],
+   ["Les vœux Parcoursup se font en terminale.",true,"Ils se font en terminale, en général de janvier à mars."],
+   ["Le BTS MCO prépare à gérer et animer un magasin, un rayon ou une agence.",true,"MCO = Management commercial opérationnel : c'est la suite naturelle de l'option A."],
+   ["Le BTS NDRC forme surtout à la prospection et à la relation client, en face à face et à distance.",true,"NDRC = Négociation et digitalisation de la relation client."],
+   ["Avec un bac pro, on n'a aucune chance d'entrer en BTS.",false,"Des places sont réservées aux bacheliers professionnels, et l'avis du conseil de classe compte beaucoup."]]}]},
+ {t:"Étape 2 – J'explore les BTS (15 min)",aide:"Voici des BTS qui recrutent des élèves de bac pro commerce. Lis les fiches, puis ouvre l'Onisep pour en savoir plus sur ceux qui t'intriguent.",link:["https://www.onisep.fr","Ouvrir le site de l'Onisep"],cards:[
+   ["MCO – Management commercial opérationnel","Gérer et animer un magasin, un rayon ou une agence : vente, gestion, management d'équipe. La suite la plus naturelle de l'option A."],
+   ["NDRC – Négociation et digitalisation de la relation client","Prospecter, négocier, fidéliser des clients, en face à face, au téléphone et sur le web."],
+   ["GPME – Gestion de la PME","Être le bras droit du dirigeant d'une petite entreprise : gestion, clients, fournisseurs, administration."],
+   ["CI – Commerce international","Acheter et vendre à l'étranger : import-export, logistique, langues vivantes."],
+   ["Communication","Concevoir des actions de communication et de publicité, des supports print et numériques."],
+   ["CCST – Conseil et commercialisation de solutions techniques","Vendre des produits ou services techniques (matériel, équipements…) à des professionnels."],
+   ["Banque – conseiller de clientèle","Accueillir et conseiller les clients d'une banque, vendre des produits bancaires."],
+   ["Assurance","Conseiller et vendre des contrats d'assurance, gérer les dossiers des clients."],
+   ["Professions immobilières","Vendre, louer et gérer des logements et des locaux commerciaux."],
+   ["Tourisme","Vendre et organiser des voyages et des séjours, accueillir et informer des touristes."]],f:[]},
+ {t:"Étape 3 – Je compare 3 BTS (30 min)",aide:"Choisis 3 BTS qui t'attirent et remplis la grille en cherchant sur l'Onisep et sur les sites des lycées et CFA près de chez toi.",f:[
+  {k:"cmp",type:"grid",n:3,cols:[["nom","BTS","text"],["fait","Ce qu'on y fait (en une phrase)","text"],["metiers","2 métiers possibles après","text"],["appr","Possible en apprentissage ?","sel",["Oui","Non","Je n'ai pas trouvé"]],["ou","Un établissement près de chez moi (nom, ville)","text"],["note","Il m'attire (1 à 5)","sel",["1","2","3","4","5"]]]}]},
+ {t:"Étape 4 – Ma fiche sur mon BTS préféré (35 min)",f:[
+  {k:"bts",type:"text",label:"Le BTS que je préfère"},
+  {k:"cours",type:"long",min:15,label:"3 matières ou choses qu'on y apprend"},
+  {k:"stages",type:"long",min:10,label:"Les stages ou l'alternance : combien de temps en entreprise ?"},
+  {k:"admis",type:"long",min:10,label:"Ce qu'il faut pour y entrer (dossier, appréciations, qualités attendues)"},
+  {k:"apres",type:"long",min:10,label:"Après ce BTS : travailler ou continuer (licence pro, bachelor…) ?"},
+  {k:"attire",type:"long",min:15,label:"Ce qui m'attire et ce qui me fait peur dans ce BTS"}]},
+ {t:"Étape 5 – Mes questions (10 min)",aide:"Prépare des questions pour un ancien élève, un salon ou une journée portes ouvertes.",f:[
+  {k:"qa",type:"text",label:"Question 1"},{k:"qb",type:"text",label:"Question 2"},{k:"qc",type:"text",label:"Question 3"}]},
+ {t:"Étape 6 – Bilan (10 min)",f:[
+  {k:"pq",type:"long",min:15,label:"Mon BTS préféré me convient-il ? Qu'est-ce que je dois améliorer d'ici la terminale pour y entrer ?"}]}]},
+
+{id:"s3",court:"L'alternance, pourquoi pas moi ?",monde:"Monde 4 · La Forteresse",duree:"55 min",fichier:"S3_Alternance",
+ intro:"Pour beaucoup d'entre vous, la Boussole a proposé l'alternance. On regarde ce que ça change concrètement, et comment se préparer dès cette année.",
+ steps:[
+ {t:"Étape 1 – Avantage ou contrainte ? (10 min)",f:[
+  {k:"tri",type:"tri",choix:["Avantage","Contrainte"],items:[
+   ["Être payé pendant sa formation","Avantage"],
+   ["Acquérir une vraie expérience professionnelle","Avantage"],
+   ["Avoir moins de vacances (5 semaines de congés payés)","Contrainte"],
+   ["Devoir trouver soi-même son entreprise","Contrainte"],
+   ["Avoir plus de chances d'être embauché à la fin","Avantage"],
+   ["Suivre un rythme soutenu entre école et entreprise","Contrainte"],
+   ["Obtenir le même diplôme qu'au lycée","Avantage"]]}]},
+ {t:"Étape 2 – Je repère 3 entreprises (20 min)",aide:"Cherche des commerces près de chez toi qui accueillent des alternants en BTS.",link:["https://labonnealternance.apprentissage.beta.gouv.fr","Ouvrir La bonne alternance"],f:[
+  {k:"e1",type:"text",label:"Entreprise 1 : nom, ville, type de commerce"},{k:"e1r",type:"text",label:"Prend-elle des alternants ? Comment le sais-tu ?"},
+  {k:"e2",type:"text",label:"Entreprise 2 : nom, ville, type de commerce"},{k:"e2r",type:"text",label:"Prend-elle des alternants ? Comment le sais-tu ?"},
+  {k:"e3",type:"text",label:"Entreprise 3 : nom, ville, type de commerce"},{k:"e3r",type:"text",label:"Prend-elle des alternants ? Comment le sais-tu ?"}]},
+ {t:"Étape 3 – Mes questions pour ma prochaine PFMP (10 min)",aide:"Ton tuteur de stage connaît peut-être des alternants. Prépare 3 questions à lui poser.",f:[
+  {k:"t1",type:"text",label:"Question 1"},{k:"t2",type:"text",label:"Question 2"},{k:"t3",type:"text",label:"Question 3"}]},
+ {t:"Étape 4 – Je me vends en 30 secondes (15 min)",aide:"Comme pour un produit, utilise la méthode CAP : Caractéristique, Avantage, Preuve.",f:[
+  {k:"c",type:"long",min:10,label:"C – Caractéristique : qui je suis, ma formation"},
+  {k:"a",type:"long",min:10,label:"A – Avantage : ce que j'apporte à l'entreprise"},
+  {k:"p",type:"long",min:10,label:"P – Preuve : une situation de stage qui le montre"},
+  {k:"pitch",type:"long",min:40,label:"Mon pitch complet, à dire en 30 secondes"}]}]},
+
+{id:"s4",court:"Mon plan A, mon plan B",monde:"Monde 5 · Le Portail",duree:"55 min",fichier:"S4_Plan-A-Plan-B",
+ intro:"Un projet solide a toujours une solution de rechange. Tu reprendras cette fiche en début de terminale.",
+ steps:[
+ {t:"Étape 1 – Mon plan A (15 min)",f:[
+  {k:"aT",type:"select",label:"Type de projet",opts:PLAN},
+  {k:"aP",type:"text",label:"Précisément : quelle formation ou quel métier ?"},
+  {k:"aW",type:"long",min:20,label:"Pourquoi ce choix ?"}]},
+ {t:"Étape 2 – Mon plan B (10 min)",f:[
+  {k:"bT",type:"select",label:"Type de projet",opts:PLAN},
+  {k:"bP",type:"text",label:"Précisément : quelle formation ou quel métier ?"},
+  {k:"bW",type:"long",min:15,label:"Dans quel cas je choisirai le plan B ?"}]},
+ {t:"Étape 3 – 3 actions datées (20 min)",aide:"Des actions concrètes : visiter un salon, aller à une journée portes ouvertes, demander à mon tuteur, préparer un CV…",f:[
+  {k:"x1",type:"text",label:"Action 1 : quoi et avec qui"},{k:"x1d",type:"date",label:"Quand"},
+  {k:"x2",type:"text",label:"Action 2 : quoi et avec qui"},{k:"x2d",type:"date",label:"Quand"},
+  {k:"x3",type:"text",label:"Action 3 : quoi et avec qui"},{k:"x3d",type:"date",label:"Quand"}]},
+ {t:"Étape 4 – Ce qui a changé (10 min)",f:[{k:"chg",type:"long",min:15,label:"Qu'est-ce qui a changé dans mon projet depuis le Monde 1 ?"}]}]},
+
+{id:"vit",court:"Projet : la vitrine de l'orientation",monde:"Projet de groupe · option A",duree:"3 à 4 séances",fichier:"Projet_Vitrine-orientation",
+ intro:"En groupe, concevez une vitrine ou un espace d'animation qui présente une voie après le bac pro aux élèves de seconde. Réutilisez tout ce que vous avez vu sur les vitrines de Noël.",
+ steps:[
+ {t:"Étape 1 – L'équipe",f:[
+  {k:"r1",type:"text",label:"Chef·fe de projet (organise, vérifie le planning)"},
+  {k:"r2",type:"text",label:"Merchandiser (composition, produits, point focal)"},
+  {k:"r3",type:"text",label:"Responsable PLV (affiches, étiquettes, décor)"},
+  {k:"r4",type:"text",label:"Porte-parole (présente la vitrine)"}]},
+ {t:"Étape 2 – Le concept",f:[
+  {k:"voie",type:"select",label:"La voie que nous présentons",opts:["BTS en lycée","Alternance / apprentissage","Vie active","Formation courte (CS, FCIL)"]},
+  {k:"cible",type:"text",label:"Notre cible (qui doit avoir envie de s'arrêter ?)"},
+  {k:"theme",type:"text",label:"Thème et titre de la vitrine"},
+  {k:"slogan",type:"text",label:"Notre slogan"}]},
+ {t:"Étape 3 – La mise en scène",f:[
+  {k:"focal",type:"text",label:"Point focal (ce que l'on voit en premier)"},
+  {k:"compo",type:"select",label:"Composition",opts:["Pyramide","Symétrie","Répétition","Autre"]},
+  {k:"coul",type:"text",label:"Nos 3 couleurs (règle des 3 couleurs)"},
+  {k:"plv",type:"long",min:10,label:"3 éléments de PLV (affiche, stop-rayon, kakémono…)"},
+  {k:"yeux",type:"long",min:10,label:"Éclairage et niveau des yeux : ce que nous prévoyons"}]},
+ {t:"Étape 4 – L'argumentaire",aide:"Le porte-parole s'en sert pour présenter la voie aux secondes. Méthode CAP pour chaque argument.",f:[
+  {k:"arg1",type:"long",min:15,label:"Argument 1 (Caractéristique, Avantage, Preuve)"},
+  {k:"arg2",type:"long",min:15,label:"Argument 2 (Caractéristique, Avantage, Preuve)"},
+  {k:"arg3",type:"long",min:15,label:"Argument 3 (Caractéristique, Avantage, Preuve)"}]},
+ {t:"Étape 5 – L'organisation",f:[
+  {k:"mat",type:"long",min:10,label:"Matériel nécessaire"},
+  {k:"plan1",type:"text",label:"Séance 1 : ce que nous faisons"},
+  {k:"plan2",type:"text",label:"Séance 2 : ce que nous faisons"},
+  {k:"plan3",type:"text",label:"Séance 3 : ce que nous faisons"},
+  {k:"budget",type:"text",label:"Budget estimé"}]},
+ {t:"Étape 6 – Le croquis",aide:"Prenez en photo votre croquis de vitrine et ajoutez-le (facultatif).",f:[{k:"croquis",type:"image",label:"Photo du croquis"}]}]}
+];
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS="oc_suite_v1";
+let store={};try{store=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){}
+const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
+let cur=S[0];
+const A=()=>store[cur.id]||(store[cur.id]={});
+const words=s=>(String(s||"").trim().match(/\S+/g)||[]).length;
+
+const $=id=>document.getElementById(id);
+if(store.noms)$("noms").value=store.noms;
+if(store.classe)$("classe").value=store.classe;
+$("noms").oninput=e=>{store.noms=e.target.value;persist()};
+$("classe").oninput=e=>{store.classe=e.target.value;persist()};
+
+function tabs(){
+  $("tabs").innerHTML=S.map(s=>`<button type="button" data-s="${s.id}" aria-pressed="${s===cur}"><b>${esc(s.court)}</b><small>${esc(s.monde)} · ${esc(s.duree)}</small></button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=S.find(s=>s.id===b.dataset.s);location.hash=cur.id;tabs();render()});
+}
+
+function field(f){
+  const v=A()[f.k]??"", id="f_"+f.k;
+  if(f.type==="text")return `<div class="f"><label for="${id}">${esc(f.label)}</label><input type="text" id="${id}" data-k="${f.k}" value="${esc(v)}"></div>`;
+  if(f.type==="date")return `<div class="f"><label for="${id}">${esc(f.label)}</label><input type="date" id="${id}" data-k="${f.k}" value="${esc(v)}"></div>`;
+  if(f.type==="long")return `<div class="f"><label for="${id}">${esc(f.label)}</label><textarea id="${id}" data-k="${f.k}" data-min="${f.min||0}">${esc(v)}</textarea><div class="cnt" data-cnt="${f.k}"></div></div>`;
+  if(f.type==="select")return `<div class="f"><label for="${id}">${esc(f.label)}</label><select id="${id}" data-k="${f.k}"><option value="">— choisir —</option>${f.opts.map(o=>`<option${o===v?" selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
+  if(f.type==="quiz")return `<div class="f">${f.items.map((it,i)=>{const k=f.k+"."+i,val=A()[k]||"";return `<div class="row"><span>${i+1}. ${esc(it[0])}</span><select data-k="${k}" aria-label="Réponse ${i+1}"><option value="">—</option>${["Vrai","Faux"].map(o=>`<option${o===val?" selected":""}>${o}</option>`).join("")}</select><div class="fb" data-fb="${k}"></div></div>`}).join("")}<button type="button" class="chk" data-check="${f.k}">Corriger</button> <span data-score="${f.k}"></span></div>`;
+  if(f.type==="tri")return `<div class="f">${f.items.map((it,i)=>{const k=f.k+"."+i,val=A()[k]||"";return `<div class="row"><span>${esc(it[0])}</span><select data-k="${k}" aria-label="${esc(it[0])}"><option value="">—</option>${f.choix.map(o=>`<option${o===val?" selected":""}>${o}</option>`).join("")}</select><div class="fb" data-fb="${k}"></div></div>`}).join("")}<button type="button" class="chk" data-check="${f.k}">Vérifier</button> <span data-score="${f.k}"></span></div>`;
+  if(f.type==="match"){const d=f.order.map((o,n)=>`<li value="${n+1}">${esc(f.items[o][1])}</li>`).join("");
+    return `<div class="f"><div class="box"><h4>Les descriptions</h4><ol class="desc">${d}</ol></div>${f.items.map((it,i)=>{const k=f.k+"."+i,val=A()[k]||"";return `<div class="row"><span><b>${esc(it[0])}</b></span><select data-k="${k}" aria-label="Description pour ${esc(it[0])}"><option value="">—</option>${f.order.map((o,n)=>`<option${String(n+1)===val?" selected":""}>${n+1}</option>`).join("")}</select><div class="fb" data-fb="${k}"></div></div>`}).join("")}<button type="button" class="chk" data-check="${f.k}">Vérifier</button> <span data-score="${f.k}"></span></div>`;}
+  if(f.type==="grid")return Array.from({length:f.n},(_,r)=>`<fieldset class="gr"><legend>BTS n° ${r+1}</legend>${f.cols.map(c=>{const k=`${f.k}.${r}.${c[0]}`,val=A()[k]||"",id="f_"+k.replace(/\./g,"_");
+    return c[2]==="sel"?`<div class="f"><label for="${id}">${esc(c[1])}</label><select id="${id}" data-k="${k}"><option value="">— choisir —</option>${c[3].map(o=>`<option${o===val?" selected":""}>${esc(o)}</option>`).join("")}</select></div>`:`<div class="f"><label for="${id}">${esc(c[1])}</label><input type="text" id="${id}" data-k="${k}" value="${esc(val)}"></div>`}).join("")}</fieldset>`).join("");
+  if(f.type==="image")return `<div class="f"><label for="${id}">${esc(f.label)}</label><input type="file" accept="image/*" id="${id}" data-img="${f.k}"><img class="img-prev" data-prev="${f.k}" alt="Croquis ajouté"${v?` src="${esc(v)}"`:" hidden"}></div>`;
+  return "";
+}
+
+function render(){
+  const s=cur;
+  $("seance").innerHTML=`<h2>${esc(s.court)}</h2><p class="intro">${esc(s.monde)} · ${esc(s.duree)} — ${esc(s.intro)}</p>`+
+   s.steps.map(st=>`<div class="step"><h3>${esc(st.t)}</h3>${st.aide?`<p class="aide">${esc(st.aide)}${st.link?` <a href="${st.link[0]}" target="_blank" rel="noopener">${esc(st.link[1])}</a>`:""}</p>`:""}${st.chips?`<ul class="chips" aria-label="Idées de qualités">${st.chips.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}${st.cards?`<div class="bts">${st.cards.map(c=>`<div><b>BTS ${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join("")}</div><p class="aide">Ces descriptions sont des résumés : vérifie toujours sur l'Onisep.</p>`:""}${st.f.map(field).join("")}</div>`).join("")+
+   `<div class="rendre"><button type="button" id="btnRendre">Rendre ma séance</button><button type="button" class="sec" id="btnCopier">Copier mes réponses</button><div class="msg" id="msg"></div></div>`;
+  const root=$("seance");
+  root.querySelectorAll("[data-k]").forEach(el=>{el.addEventListener(el.tagName==="SELECT"||el.type==="date"?"change":"input",()=>{A()[el.dataset.k]=el.value;persist();if(el.dataset.min)count(el)});if(el.dataset.min)count(el)});
+  root.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>check(b.dataset.check,true));
+  root.querySelectorAll("[data-img]").forEach(inp=>inp.onchange=()=>loadImg(inp));
+  $("btnRendre").onclick=rendre;
+  $("btnCopier").onclick=copier;
+}
+function count(el){
+  const n=words(el.value),m=+el.dataset.min,c=document.querySelector(`[data-cnt="${el.dataset.k}"]`);
+  if(!c)return;c.textContent=m?`${n} mot${n>1?"s":""}${n<m?` · écris au moins ${m} mots`:" ✓"}`:"";c.className="cnt"+(n>=m?" ok":"");
+}
+function fieldDef(k){for(const st of cur.steps)for(const f of st.f)if(f.k===k)return f}
+function grade(f){
+  return f.items.map((it,i)=>{const v=A()[f.k+"."+i]||"";
+    const ok=f.type==="quiz"?v===(it[1]?"Vrai":"Faux"):f.type==="tri"?v===it[1]:v===String(f.order.indexOf(i)+1);
+    const corr=f.type==="quiz"?(it[1]?"Vrai":"Faux")+" : "+it[2]:f.type==="tri"?it[1]:"description "+(f.order.indexOf(i)+1);
+    return {v,ok,corr};});
+}
+function check(k,show){
+  const f=fieldDef(k),g=grade(f),n=g.filter(x=>x.ok).length;
+  g.forEach((x,i)=>{const fb=document.querySelector(`[data-fb="${k}.${i}"]`);if(!fb)return;
+    fb.className="fb "+(x.ok?"good":"bad");fb.textContent=!x.v?"Pas de réponse.":x.ok?(f.type==="quiz"?"Juste. "+f.items[i][2]:"Juste."):(f.type==="quiz"?"Faux. Réponse : "+x.corr:"Pas tout à fait, réessaie.");});
+  const sc=document.querySelector(`[data-score="${k}"]`);if(sc)sc.textContent=`${n} / ${g.length}`;
+  A()[k+"_score"]=`${n}/${g.length}`;persist();
+}
+function loadImg(inp){
+  const file=inp.files&&inp.files[0];if(!file)return;
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const sc=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    const d=c.toDataURL("image/jpeg",0.8);A()[inp.dataset.img]=d;persist();const p=document.querySelector(`[data-prev="${inp.dataset.img}"]`);p.src=d;p.hidden=false;URL.revokeObjectURL(url)};
+  img.src=url;
+}
+
+function lignes(){
+  const out=[];
+  cur.steps.forEach(st=>{const items=[];
+    st.f.forEach(f=>{const a=A();
+      if(["quiz","tri","match"].includes(f.type)){const g=grade(f),n=g.filter(x=>x.ok).length;items.push({q:"Score",r:`${n} / ${g.length}`});
+        f.items.forEach((it,i)=>items.push({q:it[0],r:(g[i].v||"—")+(g[i].v?(g[i].ok?" ✓":" ✗"):"")}));}
+      else if(f.type==="grid"){for(let r=0;r<f.n;r++)f.cols.forEach(c=>items.push({q:`BTS n° ${r+1} – ${c[1]}`,r:a[`${f.k}.${r}.${c[0]}`]||""}))}
+      else if(f.type==="image"){if(a[f.k])items.push({q:f.label,img:a[f.k]})}
+      else items.push({q:f.label,r:a[f.k]||""});});
+    out.push({t:st.t,items});});
+  return out;
+}
+function nomFichier(){
+  const n=($("noms").value||"eleve").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  return `${cur.fichier}_${n||"eleve"}.html`;
+}
+function buildHTML(){
+  const noms=$("noms").value.trim(),cls=$("classe").value.trim(),date=new Date().toLocaleString("fr-FR");
+  const body=lignes().map(s=>`<h2>${esc(s.t)}</h2>`+s.items.map(x=>x.img?`<p><b>${esc(x.q)}</b><br><img src="${x.img}" alt="Croquis" style="max-width:100%"></p>`:`<p><b>${esc(x.q)}</b><br>${esc(x.r).replace(/\n/g,"<br>")||"<i>(vide)</i>"}</p>`).join("")).join("");
+  const json=JSON.stringify({app:"orientation-craft-suite",v:1,seance:cur.id,noms,classe:cls,date,answers:A()}).replace(/</g,"\\u003c");
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${esc(cur.court)} – ${esc(noms)}</title><style>body{font:16px/1.5 "Comic Sans MS",cursive;max-width:800px;margin:24px auto;padding:0 16px}h1{color:#4f8a2b}h2{font-size:18px;border-top:1px solid #ddd;padding-top:10px}</style></head><body><h1>${esc(cur.court)}</h1><p><b>Élève(s) :</b> ${esc(noms)} · <b>Classe :</b> ${esc(cls)} · <b>Rendu le :</b> ${esc(date)}</p>${body}<script type="application/json" id="rendu">${json}<\/script></body></html>`;
+}
+function texte(){
+  return `${cur.court} – ${$("noms").value} (${$("classe").value})\n\n`+lignes().map(s=>s.t+"\n"+s.items.map(x=>`- ${x.q} : ${x.img?"[photo jointe dans le fichier]":(x.r||"(vide)")}`).join("\n")).join("\n\n");
+}
+function manque(){
+  if(!$("noms").value.trim())return "Écris ton prénom et ton nom en haut de la page.";
+  const courts=[];cur.steps.forEach(st=>st.f.forEach(f=>{if(f.type==="long"&&words(A()[f.k])<(f.min||0))courts.push(f.label)}));
+  return courts.length?`Attention : ${courts.length} réponse(s) trop courte(s). Tu peux rendre quand même, mais développe si tu peux.`:"";
+}
+async function rendre(){
+  const m=$("msg");
+  if(!$("noms").value.trim()){m.className="msg bad";m.textContent=manque();$("noms").focus();return}
+  cur.steps.forEach(st=>st.f.forEach(f=>{if(["quiz","tri","match"].includes(f.type))check(f.k)}));
+  const html=buildHTML(),name=nomFichier(),warn=manque();
+  try{
+    if(window.claude&&window.claude.use){const d=await window.claude.use("downloads");
+      if(d){await d.save({filename:name,data:html});m.className="msg good";m.textContent=`Fichier « ${name} » enregistré. Envoie-le à ton professeur. ${warn}`;return}}
+  }catch(e){if(e&&e.code==="declined"){m.className="msg";m.textContent="Enregistrement annulé.";return}}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+    m.className="msg good";m.textContent=`Fichier « ${name} » téléchargé : envoie-le à ton professeur. Si rien ne s'est téléchargé, clique sur « Copier mes réponses » et colle-les dans un message. ${warn}`;
+  }catch(e){m.className="msg bad";m.textContent="Le téléchargement n'a pas marché : clique sur « Copier mes réponses » et colle-les dans un message à ton professeur."}
+}
+async function copier(){
+  const m=$("msg");
+  try{await navigator.clipboard.writeText(texte());m.className="msg good";m.textContent="Réponses copiées : colle-les dans un message ou un document pour ton professeur."}
+  catch(e){m.className="msg bad";m.textContent="La copie n'a pas marché. Sélectionne tes réponses et copie-les à la main."}
+}
+const h=location.hash.slice(1);cur=S.find(s=>s.id===h)||S[0];
+window.addEventListener("hashchange",()=>{const s=S.find(x=>x.id===location.hash.slice(1));if(s&&s!==cur){cur=s;tabs();render()}});
+tabs();render();
+}
+</script>
+</body>
+</html>
